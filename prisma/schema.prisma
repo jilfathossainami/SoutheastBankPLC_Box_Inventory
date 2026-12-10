@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Customer {
+  id      String @id
+  payload Json
+
+  @@map("customers")
+}
+
+model AdminUser {
+  id      String @id
+  payload Json
+
+  @@map("admin_users")
+}
+
+model BranchesAndOperationsOfficers {
+  id         String @id
+  recordType String
+  payload    Json
+
+  @@index([recordType])
+  @@map("branches_and_operations_officers")
+}
+
+model CardManagement {
+  id         String @id
+  recordType String
+  payload    Json
+
+  @@index([recordType])
+  @@map("card_management")
+}
+
+model CardsAndDocumentsSecureStorage {
+  id         String @id
+  recordType String
+  payload    Json
+
+  @@index([recordType])
+  @@map("cards_and_documents_secure_storage")
+}
+
+model TransactionDisputes {
+  id      String @id
+  payload Json
+
+  @@map("transaction_disputes")
+}
+
+model ReviewRequests {
+  id      String @id
+  payload Json
+
+  @@map("review_requests")
+}
+
+model CustomerRequests {
+  id      String @id
+  payload Json
+
+  @@map("customer_requests")
+}
+
+model ActivityHistory {
+  id      String @id
+  payload Json
+
+  @@map("activity_history")
+}
+
+model CustomerTransactionsStatements {
+  id      String @id
+  payload Json
+
+  @@map("customer_transactions_and_statements")
+}
+
+model CustomerRewardsAirportLoungeAccess {
+  id      String @id
+  payload Json
+
+  @@map("customer_rewards_and_lounge_access")
+}
+
+model CustomerHelpCardSafety {
+  id      String @id
+  payload Json
+
+  @@map("customer_help_and_card_safety")
+}
+
+model CustomerDashboard {
+  id      String @id
+  payload Json
+
+  @@map("customer_dashboard")
+}
+
+model AuthSession {
+  id      String @id
+  payload Json
+
+  @@map("auth_sessions")
+}
